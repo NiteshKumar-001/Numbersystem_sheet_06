@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUMBER SYSTEM AND MORE- Number System Sheet -6 (Unit Digit)</title>
+    
+    <!-- MATHJAX CONFIGURATION -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: transparent;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-header h1 {
+            color: #111827;
+            font-size: 28px;
+        }
+
+        .question-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 16px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .exam-tag {
+            color: #d97706;
+            font-size: 14px;
+            font-weight: 700;
+            display: block;
+            margin-top: 8px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 14px 16px;
+            font-size: 15px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            color: #374151;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: #f3f4f6;
+            border-color: #d1d5db;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.correct {
+            background-color: #dcfce7;
+            border-color: #86efac;
+            color: #166534;
+        }
+
+        .option-btn.wrong {
+            background-color: #fee2e2;
+            border-color: #fca5a5;
+            color: #991b1b;
+        }
+
+        .subjective-box {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+            background-color: #f9fafb;
+            margin-top: 10px;
+        }
+        
+        .subjective-box:focus {
+            outline: none;
+            border-color: #2563eb;
+            background-color: #fff;
+        }
+
+        .feedback-box {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 6px;
+            background-color: #eff6ff;
+            color: #1e3a8a;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 60px;
+            padding-top: 20px;
+            border-top: 2px solid #e5e7eb;
+        }
+
+        .submit-btn {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .final-score-container {
+            display: none;
+            background-color: #10b981;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div class="quiz-header">
+        <h1>NUMBER SYSTEM AND MORE- Number System Sheet -6 (Unit Digit)</h1>
+    </div>
+
+    <div id="quiz-list"></div>
+
+    <div class="submit-section">
+        <button class="submit-btn" id="submit-btn" onclick="showFinalScore()">Submit Quiz</button>
+        <div class="final-score-container" id="final-score-container">
+            Your Final Score: <span id="final-score">0</span> / <span id="total-score">0</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        { q: "1. Which of the following can't be the unit's digit of a perfect square?", exam: "", options: ["4", "8", "9", "6"], correct: 1 },
+        { q: "2. The digit in unit's place of the product $81 \\times 82 \\times 83 \\times ... \\times 89$ is", exam: "", options: ["0", "2", "6", "8"], correct: 0 },
+        { q: "3. What is the unit digit of: $167 \\times 2183 \\times 497 \\times 839 \\times 235 \\times 111 \\times 1039 \\times 251 \\times 563$?", exam: "", options: ["0", "5", "1", "7"], correct: 1 },
+        { q: "4. What is the unit digit in the multiplication of $1 \\times 3 \\times 5 \\times 7 \\times 9 \\times ........ \\times 999$?", exam: "(UPSC CSAT 2025)", options: ["1", "3", "5", "9"], correct: 2 },
+        { q: "5. What is the unit digit of the sum of first 111 whole numbers?", exam: "", options: ["4", "6", "5", "0"], correct: 2 },
+        { q: "6. For any natural number n, $756^{n}-345^{n}$ always ends with :-", exam: "RRB NTPC 28/12/2020 (Evening)", options: ["5", "3", "7", "1"], correct: 3 },
+        { q: "7. What is in the unit place of $2^{51}$?", exam: "", options: ["2", "8", "1", "4"], correct: 1 },
+        { q: "8. The rightmost non-zero digit of the number $30^{2928}$?", exam: "", options: ["1", "3", "7", "9"], correct: 0 },
+        { q: "9. Find the digit in the thousands position of $5^{3} \\times 2^{1001}$", exam: "", options: ["2", "4", "6", "8"], correct: 1 },
+        { q: "10. If the unit's digit of $3333^{n}$ is 7, then what is the unit's digit of $7777^{n}$?", exam: "", options: ["1", "3", "7", "9"], correct: 1 },
+        { q: "11. The remainder when $731^{732}$ is divided by 9 is 'a'. Then the unit's place of $a^{332211}$ is:", exam: "", options: ["3", "2", "1", "4"], correct: 2 },
+        { q: "12. If the unit digit of $6348 \\times 24989 \\times 36N$ is $(N-2)$, then what is the value of N?", exam: "", options: ["7", "4", "8", "6"], correct: 2 },
+        { q: "13. The unit's digit of $(1373)^{36}-(1442)^{20}$ is:", exam: "[RRB ALP CBT-2 2019]", options: ["3", "5", "2", "4"], correct: 1 },
+        { q: "14. The digit in unit's place of the product $(2153)^{167} \\times (8267)^{153}$ is:", exam: "", options: ["1", "3", "7", "9"], correct: 3 },
+        { q: "15. What is the unit digit of $(217)^{413} \\times (819)^{547} \\times (414)^{624} \\times (342)^{817}$?", exam: "", options: ["2", "4", "6", "8"], correct: 3 },
+        { q: "16. The unit digit of $(137^{13})^{47}$ is:", exam: "", options: ["1", "3", "5", "7"], correct: 1 },
+        { q: "17. What is the unit digit of $17^{19^{23^{29}}}$?", exam: "", options: ["1", "3", "7", "9"], correct: 1 },
+        { q: "18. If $x=(164)^{169}+(333)^{337}-(727)^{726}$ then what is the unit digit of x?", exam: "", options: ["5", "9", "8", "7"], correct: 2 },
+        { q: "19. Find the unit digit of $1!+2!+3!+4!+5!+\\cdot\\cdot\\cdot+3333!$", exam: "", options: ["1", "9", "3", "4"], correct: 2 },
+        { q: "20. What is the unit digit of $973^{234!} \\times 234^{973!}$", exam: "", options: ["2", "6", "7", "9"], correct: 1 },
+        { q: "21. The unit digit of $1^{3}+2^{3}+3^{3}+4^{3}+5^{3}+...+101^{3}$", exam: "", options: ["0", "5", "6", "1"], correct: 3 },
+        { q: "22. What is the unit digit of $1^{5}+2^{5}+3^{5}+4^{5}+5^{5}+...+98^{5}$?", exam: "", options: ["0", "5", "2", "1"], correct: 3 }
+    ];
+
+    let currentScore = 0;
+    // Count only questions that have options for auto-grading
+    const totalMCQs = quizData.filter(q => q.options && q.options.length > 0).length;
+    const labels = ["A. ", "B. ", "C. ", "D. ", "E. ", "F. "];
+
+    const quizListElement = document.getElementById("quiz-list");
+    document.getElementById("total-score").innerText = totalMCQs;
+
+    quizData.forEach((data, qIndex) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const questionText = document.createElement("h3");
+        questionText.className = "question-text";
+        
+        let cleanedQText = data.q.replace(/\//g, '');
+        
+        if (data.exam) {
+            questionText.innerHTML = `${cleanedQText} <span class="exam-tag">${data.exam}</span>`;
+        } else {
+            questionText.innerHTML = cleanedQText;
+        }
+        
+        card.appendChild(questionText);
+
+        // Render MCQ options if they exist
+        if (data.options && data.options.length > 0) {
+            const optionsGrid = document.createElement("div");
+            optionsGrid.className = "options-grid";
+
+            const feedbackBox = document.createElement("div");
+            feedbackBox.className = "feedback-box";
+
+            data.options.forEach((optionText, oIndex) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerHTML = labels[oIndex] + optionText;
+
+                btn.onclick = () => handleAnswer(btn, oIndex, data.correct, optionsGrid, feedbackBox, data);
+                
+                optionsGrid.appendChild(btn);
+            });
+
+            card.appendChild(optionsGrid);
+            card.appendChild(feedbackBox);
+        } else {
+            // Render text input for subjective questions
+            const inputField = document.createElement("input");
+            inputField.type = "text";
+            inputField.className = "subjective-box";
+            inputField.placeholder = "Type your answer here... (Self Practice)";
+            card.appendChild(inputField);
+        }
+
+        quizListElement.appendChild(card);
+    });
+
+    if (window.MathJax) {
+        MathJax.typesetPromise();
+    }
+
+    function handleAnswer(selectedBtn, selectedIndex, correctIndex, optionsGrid, feedbackBox, data) {
+        const allButtons = optionsGrid.querySelectorAll(".option-btn");
+
+        allButtons.forEach(btn => btn.disabled = true);
+
+        if (selectedIndex === correctIndex) {
+            selectedBtn.classList.add("correct");
+            currentScore++;
+            feedbackBox.innerText = `Correct!`;
+        } else {
+            selectedBtn.classList.add("wrong");
+            allButtons[correctIndex].classList.add("correct");
+            feedbackBox.innerText = `Incorrect. The correct answer is Option ${labels[correctIndex].trim()}`;
+            feedbackBox.style.color = "#991b1b";
+            feedbackBox.style.backgroundColor = "#fee2e2";
+        }
+
+        feedbackBox.style.display = "block";
+    }
+
+    function showFinalScore() {
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("final-score").innerText = currentScore;
+        document.getElementById("final-score-container").style.display = "block";
+        
+        document.getElementById("final-score-container").scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+</script>
+
+</body>
+</html>
